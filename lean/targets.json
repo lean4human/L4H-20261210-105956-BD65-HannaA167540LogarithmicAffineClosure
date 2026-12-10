@@ -24,6 +24,30 @@
           "value": "这条猜想研究取任意等差子列后，对数生成级数的整系数性质是否保持。"
         }
       },
+      "review": {
+        "boundary_cases": "Natural-number indices include zero. The n=0 term and the degree-zero coefficient are retained, b=0 and m=1 are permitted, m=0 is excluded, and the output constant is L(b).",
+        "correspondence": {
+          "conclusion": "For each positive stride and nonnegative shift, the full output transform of the affine-indexed sequence has all coefficients in the canonical integer image, including its constant coefficient.",
+          "correspondence": "The decoded bilingual formulas and the frozen English manuscript agree with the complete source implication. Target.lean has the corresponding universal field and sequence binders, coefficient predicate, transform, guard and affine index. The registered fixed declaration uses the same operations and implication direction.",
+          "definitions": "The frozen transform is the ordinary formal series obtained by substituting the formal log(1+x) into the factorial-denominator series. The frozen integral predicate is coefficientwise equality to a cast integer.",
+          "hypotheses": "The ambient field has characteristic zero, the input sequence is arbitrary on natural indices, its entire transform has integer coefficients, and the stride is positive. The shift ranges over all natural numbers.",
+          "reviewer": "site-review-D9ZEKu1Sn1SxyTEJelWYA_o8KMB1oIJVF5VDXhhhTes",
+          "scope": "The OEIS comment is universal. The particular Euler-sequence generating function in the entry header and examples is context. The distinct universal pointwise-power question is at A167138 COMMENTS, repeated in A167139 and A167141 according to the related archive. No analytic extension or positive-characteristic claim is made.",
+          "source_statement": "OEIS A167540 COMMENTS second paragraph, local source.html line 202, reads “CONJECTURE: For integers m>0, b>=0, Sum_{n>=0} L(m*n+b) * log(1+x)^n/n! is an integer series whenever Sum_{n>=0} L(n)*log(1+x)^n/n! is an integer series.”"
+        },
+        "dependencies": "The frozen target imports Mathlib and uses its PowerSeries.mk, PowerSeries.log, PowerSeries.subst, PowerSeries.coeff, factorial and integer cast. The cited fixed TrureTuring declaration is the proof candidate. The source review is textual, and official elaboration and proof CI remain pending.",
+        "domains": "K is any field of characteristic zero. The sequence, coefficient indices and affine parameters have natural-number domains, with m strictly positive. Integer witnesses range over all signed integers.",
+        "evidence": {
+          "audit_sha256": "031864c29599a189cd1672d95c7586da05b4884a541ba0bd04054fc52f396c31",
+          "owner_pull_request": 1,
+          "proposal_sha256": "47790d6cfbc89accccb17f26bf21553bb105a4aad6a18be6cd5a8211cd9d215b"
+        },
+        "nonvacuity": "The field of rationals and the identically zero sequence instantiate the premise. For any allowed field the zero sequence has a zero integer witness at every degree. The parameters m=1 and b=0 are permitted.",
+        "preparer": "site-publication-c371f7ae15416cecbf2fc850a77e95f2502af32b",
+        "reviewer": "site-review-D9ZEKu1Sn1SxyTEJelWYA_o8KMB1oIJVF5VDXhhhTes",
+        "source_sha256": "278060147dac61b93fc8749e41bbe50a4db29876e6527c81e2da6c1c18dde637",
+        "target_digest": "d80801adf8abe1c15ac70cd6fcee2d6326e3668f14790165884f8eb044436be0"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "c371f7ae15416cecbf2fc850a77e95f2502af32b",
         "sha256": "278060147dac61b93fc8749e41bbe50a4db29876e6527c81e2da6c1c18dde637"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d80801adf8abe1c15ac70cd6fcee2d6326e3668f14790165884f8eb044436be0"
     }
   }

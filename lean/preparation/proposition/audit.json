@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural-number indexing starts at zero, and neither the sign nor the value of L(0) is restricted by the domain declaration.",
+      "clause": "ambient-domain",
+      "conclusion": "The implication concerns the logarithmic transform of this very L over the same field, universally for its permitted affine extractions.",
+      "definitions": "Field and CharZero instantiate the characteristic-zero setting in which each positive integer factorial has a nonzero image.",
+      "dependencies": "Mathlib supplies Field, CharZero, natural numbers and the formal power series over that field.",
+      "hypotheses": "The domain requires a field of characteristic zero and an arbitrary sequence, with no separate integrality condition on L.",
+      "nonvacuity": "The rational field is an instance and L identically zero gives integral zero-series coefficients, so the domain and premise are inhabited.",
+      "quantifiers": "The universal binders range over every characteristic-zero field K and every function L from the natural numbers to K.",
+      "scope_and_credit": "OEIS A167540 COMMENTS line 202 has an implicit ambient characteristic-zero setting, made explicit in the frozen manuscript and archival interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the factorial is 1 and the zeroth power is 1. The zero constant term of the logarithm makes substitution coefficientwise meaningful.",
+      "clause": "input-transform",
+      "conclusion": "This input transform is the antecedent of the affine closure implication, with its coefficient predicate defined separately in Target.",
+      "definitions": "PowerSeries.mk assigns L(n)/n! as the n-th coefficient of the outer series. Substitution of log(1+x) yields the stated formal sum.",
+      "dependencies": "Mathlib PowerSeries.mk, PowerSeries.subst and PowerSeries.log express the formal series operations in the source formula.",
+      "hypotheses": "The entire logarithmically transformed series must have embedded integer coefficients. There is no analytic convergence or finite-support premise.",
+      "nonvacuity": "For the zero sequence the transformed series is zero, all its coefficients are integers, and the input premise holds for all degrees.",
+      "quantifiers": "All n from zero occur in the input sum, and the coefficient-integrality premise applies to every ordinary degree r.",
+      "scope_and_credit": "The right-hand series after whenever in OEIS A167540 line 202 is precisely the input transform; the archival record clarifies ordinary coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The logarithm has no degree-zero summand, while the outer sum starts at n=0 and hence still includes the input and output constants.",
+      "clause": "logarithm",
+      "conclusion": "Both the original and affine-extracted exponential coefficient series are substituted into the very same formal logarithm.",
+      "definitions": "The standard formal logarithm of 1+x has coefficient (-1)^(j-1)/j at degree j≥1, matching the PowerSeries.log operation.",
+      "dependencies": "The Mathlib formal logarithm and its substitution operation are used directly, with no additional analytic or external premise.",
+      "hypotheses": "Characteristic zero allows division by each positive natural-degree index, and the logarithm has zero constant term for substitution.",
+      "nonvacuity": "The formal logarithm is defined in particular over the rational field and its zero constant term permits substitution of arbitrary formal series.",
+      "quantifiers": "The formal logarithm has its prescribed coefficient at every positive natural degree and zero constant coefficient.",
+      "scope_and_credit": "The source writes log(1+x) in both series at A167540 line 202. The README spells out the corresponding formal Taylor coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree variable ranges over all natural numbers including zero, and the integer witness is allowed to be negative, zero or positive.",
+      "clause": "integer-image",
+      "conclusion": "The identical coefficient predicate is used on the output, requiring integer-image membership at every ordinary degree.",
+      "definitions": "The coefficient predicate is membership in the canonical integer image of the characteristic-zero field, expressed by existential cast equality.",
+      "dependencies": "Mathlib PowerSeries.coeff extracts ordinary coefficients and the integer cast into K is the canonical embedding in characteristic zero.",
+      "hypotheses": "The input whole-series predicate must hold before the implication is used. No independent integer-valued-sequence premise is imposed.",
+      "nonvacuity": "The zero formal series has integer witness zero in each degree, so the predicate is satisfiable over every allowed field.",
+      "quantifiers": "For every ordinary natural degree r there may be its own integer witness z, whose image must equal the coefficient at r.",
+      "scope_and_credit": "The phrase integer series in the OEIS comment is explicated in the fixed archive lines 18–24 and faithfully formalized by the cast equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard excludes m=0 and includes m=1. The unrestricted natural shift includes b=0 and all larger values.",
+      "clause": "affine-parameters",
+      "conclusion": "For each permitted pair of parameters the sequence becomes n ↦ L(m*n+b), with the complete output coefficient predicate required.",
+      "definitions": "The natural-number representation with 0 < m and b : ℕ is equivalent to the positive and nonnegative integer domains in the source.",
+      "dependencies": "Natural-number multiplication and addition implement the affine indexing without negative or out-of-domain indices.",
+      "hypotheses": "The stride is strictly positive, the shift is nonnegative, and the input transform alone is assumed to be integral.",
+      "nonvacuity": "The permitted pair m=1, b=0 exists and gives the identity subsequence of any sequence satisfying the antecedent.",
+      "quantifiers": "Every positive natural stride m and every natural shift b are universally quantified after the input integrality hypothesis.",
+      "scope_and_credit": "OEIS A167540 explicitly says For integers m>0, b>=0 at line 202. Both parameter domains are preserved exactly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is L(b), b=0 is included, m=1 is included and there is no finite-degree bound or normalization of L(0).",
+      "clause": "affine-conclusion",
+      "conclusion": "The implication points from the original integral transform to the extracted integral transform. It asserts the full universal proposition in OEIS A167540.",
+      "definitions": "The output uses the same coefficient transform, with L(n) replaced by L(m*n+b), and the denominator and logarithm power retain index n.",
+      "dependencies": "The output reuses the same frozen transform and integral predicate. The pinned TrureTuring result has this identical affine expression and full coefficient conclusion.",
+      "hypotheses": "The antecedent is the integrality of the unextracted input transform and the stride is positive, exactly as the source whenever clause requires.",
+      "nonvacuity": "The zero sequence satisfies the premise and every permitted output. The identity parameters also exhibit a case covered by the source conclusion.",
+      "quantifiers": "For each field, sequence, positive m and nonnegative b satisfying the antecedent, all ordinary output degrees have integer witnesses.",
+      "scope_and_credit": "OEIS A167540 COMMENTS line 202 states this affine extraction; the Euler example on lines 131 and 254 is illustrative. TrureTuring is credited separately for the universal Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "47790d6cfbc89accccb17f26bf21553bb105a4aad6a18be6cd5a8211cd9d215b",
+  "repository": "lean4human/L4H-20261210-105956-BD65-HannaA167540LogarithmicAffineClosure",
+  "reviewer_operation": "site-review-D9ZEKu1Sn1SxyTEJelWYA_o8KMB1oIJVF5VDXhhhTes",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently checked the archived A167540 entry header, COMMENTS, EXAMPLE, PROG, CROSSREFS and AUTHOR. The only conjecture in A167540 is the general implication at COMMENTS second paragraph, line 202. The two sums, m>0, b>=0 and the direction of whenever are all in the frozen statement and Lean. The integer-series definition covers every ordinary degree, including zero, with an unrestricted natural-indexed sequence over any characteristic-zero field as explicated in the fixed archive. The examples using A155585 are contextual, and the linked A167532 variant is described as a square example in line 308. A167138 line 200 gives the separate positive pointwise-power question, with A167139 and A167141 recorded as repeat occurrences by the archive. The English and Chinese decoded texts both match the frozen formulas and all twelve formula occurrences in each language have matching KaTeX 0.19.1 records with empty warnings. The historical sourceYear is the dated entry, with no independent date for the comment insertion. The full frozen proposition is covered by the six anchored clauses.",
+  "source_digest": "278060147dac61b93fc8749e41bbe50a4db29876e6527c81e2da6c1c18dde637",
+  "target_id": "proposition"
+}
