@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be a field of characteristic zero, and let $L\\colon\\mathbb{N}\\to K$ be any sequence indexed from zero.",
+      "id": "ambient-domain",
+      "lean_fragment": "∀ (K : Type*) [Field K] [CharZero K] (L : ℕ → K),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that every ordinary coefficient of the formal power series\n$$\n\\sum_{n\\ge 0}\\frac{L(n)}{n!}\\bigl(\\log(1+x)\\bigr)^n\n$$\nlies in the image of $\\mathbb{Z}$ in $K$.",
+      "id": "input-transform",
+      "lean_fragment": "  (PowerSeries.mk (fun n => L n / (n.factorial : K))).subst (PowerSeries.log K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The logarithm is the formal series $\\log(1+x)=\\sum_{j\\ge 1}(-1)^{j-1}x^j/j$",
+      "id": "logarithm",
+      "lean_fragment": "PowerSeries.log K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "integrality uses the canonical embedding $\\mathbb{Z}\\hookrightarrow K$.",
+      "id": "integer-image",
+      "lean_fragment": "  ∀ r : ℕ, ∃ z : ℤ, PowerSeries.coeff r f = (z : K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $m$ and every nonnegative integer $b$",
+      "id": "affine-parameters",
+      "lean_fragment": "    ∀ (m : ℕ), 0 < m → ∀ b : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every ordinary coefficient, including the one in degree zero, of\n$$\n\\sum_{n\\ge 0}\\frac{L(mn+b)}{n!}\\bigl(\\log(1+x)\\bigr)^n\n$$\nalso lies in the image of $\\mathbb{Z}$ in $K$.",
+      "id": "affine-conclusion",
+      "lean_fragment": "      hannaA167540Integral (hannaA167540Transform (fun n => L (m * n + b)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c371f7ae15416cecbf2fc850a77e95f2502af32b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target makes the ambient characteristic-zero field explicit and states the full input-to-output implication for every positive stride, nonnegative shift and ordinary coefficient degree.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A167540, COMMENTS, second paragraph. The entry author date is 6 November 2009. The cited TrureTuring theorem at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 supplies the complete formal proof.",
+      "motivation": "Hanna asks whether integrality of a formal generating series in logarithmic coordinates survives extraction of any arithmetic subsequence of its exponential coefficient sequence.",
+      "statement": "Let $K$ be a field of characteristic zero, and let $L\\colon\\mathbb{N}\\to K$ be any sequence indexed from zero. Suppose that every ordinary coefficient of the formal power series\n$$\n\\sum_{n\\ge 0}\\frac{L(n)}{n!}\\bigl(\\log(1+x)\\bigr)^n\n$$\nlies in the image of $\\mathbb{Z}$ in $K$. Hanna's conjecture asserts that for every positive integer $m$ and every nonnegative integer $b$, every ordinary coefficient, including the one in degree zero, of\n$$\n\\sum_{n\\ge 0}\\frac{L(mn+b)}{n!}\\bigl(\\log(1+x)\\bigr)^n\n$$\nalso lies in the image of $\\mathbb{Z}$ in $K$.",
+      "title": "Hanna’s logarithmic integer-series conjecture for arithmetic subsequences (OEIS A167540)"
+    },
+    "zh": {
+      "contribution": "冻结目标明确特征零域，并保留任意数列、正步长、非负平移以及包括常数项在内的全部普通系数，陈述完整的蕴含命题。",
+      "credit": "原猜想归 Paul D. Hanna，见 OEIS A167540 的 COMMENTS 第二段。该条目的作者日期为 2009 年 11 月 6 日。完整形式解答引用 TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 result 声明。",
+      "motivation": "Hanna 询问形式对数生成级数的整系数性质在提取指数型系数数列的任意等差子列后是否保持。",
+      "statement": "设 $K$ 为特征零的域，$L\\colon\\mathbb{N}\\to K$ 为任意从零开始编号的数列。假设形式幂级数\n$$\n\\sum_{n\\ge 0}\\frac{L(n)}{n!}\\bigl(\\log(1+x)\\bigr)^n\n$$\n的每个普通幂级数系数都属于 $\\mathbb{Z}$ 在 $K$ 中的像。Hanna 猜想，对任意正整数 $m$ 和任意非负整数 $b$，形式幂级数\n$$\n\\sum_{n\\ge 0}\\frac{L(mn+b)}{n!}\\bigl(\\log(1+x)\\bigr)^n\n$$\n的每个普通幂级数系数也都属于 $\\mathbb{Z}$ 在 $K$ 中的像，包括零次项的系数。",
+      "title": "Hanna 的对数变换整系数猜想（OEIS A167540）：等差子列"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105956-BD65-HannaA167540LogarithmicAffineClosure",
+  "review_scope": {
+    "boundary_cases": "Natural-number indices include zero. The n=0 term and the degree-zero coefficient are retained, b=0 and m=1 are permitted, m=0 is excluded, and the output constant is L(b).",
+    "correspondence": {
+      "conclusion": "For each positive stride and nonnegative shift, the full output transform of the affine-indexed sequence has all coefficients in the canonical integer image, including its constant coefficient.",
+      "correspondence": "The decoded bilingual formulas and the frozen English manuscript agree with the complete source implication. Target.lean has the corresponding universal field and sequence binders, coefficient predicate, transform, guard and affine index. The registered fixed declaration uses the same operations and implication direction.",
+      "definitions": "The frozen transform is the ordinary formal series obtained by substituting the formal log(1+x) into the factorial-denominator series. The frozen integral predicate is coefficientwise equality to a cast integer.",
+      "hypotheses": "The ambient field has characteristic zero, the input sequence is arbitrary on natural indices, its entire transform has integer coefficients, and the stride is positive. The shift ranges over all natural numbers.",
+      "reviewer": "site-review-D9ZEKu1Sn1SxyTEJelWYA_o8KMB1oIJVF5VDXhhhTes",
+      "scope": "The OEIS comment is universal. The particular Euler-sequence generating function in the entry header and examples is context. The distinct universal pointwise-power question is at A167138 COMMENTS, repeated in A167139 and A167141 according to the related archive. No analytic extension or positive-characteristic claim is made.",
+      "source_statement": "OEIS A167540 COMMENTS second paragraph, local source.html line 202, reads “CONJECTURE: For integers m>0, b>=0, Sum_{n>=0} L(m*n+b) * log(1+x)^n/n! is an integer series whenever Sum_{n>=0} L(n)*log(1+x)^n/n! is an integer series.”"
+    },
+    "dependencies": "The frozen target imports Mathlib and uses its PowerSeries.mk, PowerSeries.log, PowerSeries.subst, PowerSeries.coeff, factorial and integer cast. The cited fixed TrureTuring declaration is the proof candidate. The source review is textual, and official elaboration and proof CI remain pending.",
+    "domains": "K is any field of characteristic zero. The sequence, coefficient indices and affine parameters have natural-number domains, with m strictly positive. Integer witnesses range over all signed integers.",
+    "nonvacuity": "The field of rationals and the identically zero sequence instantiate the premise. For any allowed field the zero sequence has a zero integer witness at every degree. The parameters m=1 and b=0 are permitted.",
+    "preparer": "site-publication-c371f7ae15416cecbf2fc850a77e95f2502af32b",
+    "reviewer": "site-review-D9ZEKu1Sn1SxyTEJelWYA_o8KMB1oIJVF5VDXhhhTes",
+    "source_sha256": "278060147dac61b93fc8749e41bbe50a4db29876e6527c81e2da6c1c18dde637",
+    "target_digest": "d80801adf8abe1c15ac70cd6fcee2d6326e3668f14790165884f8eb044436be0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A167540, COMMENTS, second paragraph, beginning “CONJECTURE: For integers m>0”.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A167540. TrureTuring’s cited Lean theorem proves the full implication for arbitrary sequences over every field of characteristic zero.",
+    "revision": "c371f7ae15416cecbf2fc850a77e95f2502af32b",
+    "sha256": "278060147dac61b93fc8749e41bbe50a4db29876e6527c81e2da6c1c18dde637"
+  },
+  "source_digest": "278060147dac61b93fc8749e41bbe50a4db29876e6527c81e2da6c1c18dde637",
+  "sources": {
+    "README.md": {
+      "sha256": "278060147dac61b93fc8749e41bbe50a4db29876e6527c81e2da6c1c18dde637"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def hannaA167540Transform {K : Type*} [Field K] [CharZero K]\n    (L : ℕ → K) : PowerSeries K :=\n  (PowerSeries.mk (fun n => L n / (n.factorial : K))).subst (PowerSeries.log K)\n\ndef hannaA167540Integral {K : Type*} [Field K] [CharZero K]\n    (f : PowerSeries K) : Prop :=\n  ∀ r : ℕ, ∃ z : ℤ, PowerSeries.coeff r f = (z : K)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type*) [Field K] [CharZero K] (L : ℕ → K),\n    hannaA167540Integral (hannaA167540Transform L) →\n    ∀ (m : ℕ), 0 < m → ∀ b : ℕ,\n      hannaA167540Integral (hannaA167540Transform (fun n => L (m * n + b)))\n",
+    "state": "preparing",
+    "target_digest": "d80801adf8abe1c15ac70cd6fcee2d6326e3668f14790165884f8eb044436be0"
+  },
+  "target_id": "proposition"
+}
