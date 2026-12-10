@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105956-BD65-HannaA167540LogarithmicAffineClosure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K$ be a field of characteristic zero, and let $L\\colon\\mathbb{N}\\to K$ be any sequence indexed from zero. Suppose that every ordinary coefficient of the formal power series\n$$\n\\sum_{n\\ge 0}\\frac{L(n)}{n!}\\bigl(\\log(1+x)\\bigr)^n\n$$\nlies in the image of $\\mathbb{Z}$ in $K$. Hanna's conjecture asserts that for every positive integer $m$ and every nonnegative integer $b$, every ordinary coefficient, including the one in degree zero, of\n$$\n\\sum_{n\\ge 0}\\frac{L(mn+b)}{n!}\\bigl(\\log(1+x)\\bigr)^n\n$$\nalso lies in the image of $\\mathbb{Z}$ in $K$.",
+          "title": "Hanna’s logarithmic integer-series conjecture for arithmetic subsequences (OEIS A167540)",
+          "value": "The conjecture asks whether extracting any arithmetic subsequence preserves integrality in logarithmic generating series."
+        },
+        "zh": {
+          "statement": "设 $K$ 为特征零的域，$L\\colon\\mathbb{N}\\to K$ 为任意从零开始编号的数列。假设形式幂级数\n$$\n\\sum_{n\\ge 0}\\frac{L(n)}{n!}\\bigl(\\log(1+x)\\bigr)^n\n$$\n的每个普通幂级数系数都属于 $\\mathbb{Z}$ 在 $K$ 中的像。Hanna 猜想，对任意正整数 $m$ 和任意非负整数 $b$，形式幂级数\n$$\n\\sum_{n\\ge 0}\\frac{L(mn+b)}{n!}\\bigl(\\log(1+x)\\bigr)^n\n$$\n的每个普通幂级数系数也都属于 $\\mathbb{Z}$ 在 $K$ 中的像，包括零次项的系数。",
+          "title": "Hanna 的对数变换整系数猜想（OEIS A167540）：等差子列",
+          "value": "这条猜想研究取任意等差子列后，对数生成级数的整系数性质是否保持。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A167540, COMMENTS, second paragraph, beginning “CONJECTURE: For integers m>0”.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A167540. TrureTuring’s cited Lean theorem proves the full implication for arbitrary sequences over every field of characteristic zero.",
+        "revision": "c371f7ae15416cecbf2fc850a77e95f2502af32b",
+        "sha256": "278060147dac61b93fc8749e41bbe50a4db29876e6527c81e2da6c1c18dde637"
+      },
+      "state": "preparing",
+      "target_digest": "d80801adf8abe1c15ac70cd6fcee2d6326e3668f14790165884f8eb044436be0"
+    }
+  }
 }
